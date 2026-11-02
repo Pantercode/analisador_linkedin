@@ -1,0 +1,199 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <title>revisa.in: seu LinkedIn revisado por IA</title>
+  <meta name="description" content="Cole o link do seu LinkedIn e receba uma revisão completa feita por IA: nota por seção, skills a desenvolver, leitura da sua trajetória, novas headlines e plano de ação.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="topbar">
+    <a class="wordmark" href="/"><span>revisa<span class="wordmark-dot">.</span>in</span></a>
+    <nav class="nav" aria-label="Seções da página">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#recursos">O que você recebe</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="nav-cta" href="#form">Analisar meu perfil</a>
+  </header>
+
+  <main id="conteudo">
+    <div id="landing">
+      <section class="intro" id="intro">
+        <div class="intro-copy">
+          <p class="pill">Análise com Gemini via LangChain</p>
+          <h1><span class="shine">Veja seu LinkedIn pelos olhos de um recrutador.</span></h1>
+          <p class="lede">Para qualquer profissão. Cole o link do seu perfil. A IA dá nota para cada seção, mostra as skills que faltam para o cargo que você quer, lê sua trajetória nas empresas e reescreve o que precisa mudar.</p>
+          <ul class="deliverables">
+            <li>Nota de 0 a 100 por seção</li>
+            <li>Gráfico das skills a desenvolver</li>
+            <li>Leitura do seu tempo em cada empresa</li>
+            <li>Headlines e Sobre prontos para colar</li>
+          </ul>
+        </div>
+
+        <form class="sheet spotlight" id="form" novalidate>
+          <div class="field">
+            <label for="url">Endereço do seu perfil</label>
+            <input id="url" name="url" type="url" inputmode="url" autocomplete="url"
+                   placeholder="linkedin.com/in/seu-nome" required aria-describedby="url-erro">
+            <p class="field-error" id="url-erro" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="cargo">Vaga ou área que você busca <span class="optional">opcional</span></label>
+            <input id="cargo" name="cargo_alvo" type="text" maxlength="120"
+                   placeholder="Ex.: Gerente comercial, enfermeira, advogado trabalhista">
+          </div>
+
+          <div class="field" id="pdf-field">
+            <span class="label" id="pdf-label">PDF do perfil <span class="optional">recomendado</span></span>
+            <label class="dropzone" id="dropzone" for="pdf">
+              <input id="pdf" name="pdf" type="file" accept="application/pdf,.pdf" aria-labelledby="pdf-label">
+              <span class="dropzone-empty">Arraste o PDF aqui ou <u>escolha um arquivo</u></span>
+              <span class="dropzone-file" hidden>
+                <span class="file-name"></span>
+                <button type="button" class="link-button" id="remove-pdf">Remover</button>
+              </span>
+            </label>
+            <p class="hint">Sem o PDF, a IA usa o que é público sobre o seu perfil na internet. Com o PDF, a análise cobre o perfil inteiro.</p>
+            <details class="howto">
+              <summary>Como baixar o PDF do perfil</summary>
+              <ol>
+                <li>Abra seu perfil no LinkedIn pelo computador.</li>
+                <li>Clique em <strong>Mais</strong> (ou <strong>Recursos</strong>), logo abaixo da sua foto.</li>
+                <li>Escolha <strong>Salvar em PDF</strong> e envie o arquivo aqui.</li>
+              </ol>
+            </details>
+          </div>
+
+          <details class="paste" id="paste">
+            <summary>Prefiro colar o texto do perfil</summary>
+            <label for="texto" class="visually-hidden">Texto do perfil</label>
+            <textarea id="texto" name="texto" rows="6"
+                      placeholder="Copie e cole headline, Sobre, experiências e competências."></textarea>
+          </details>
+
+          <div class="form-error" id="form-error" role="alert"></div>
+          <button class="primary" type="submit" id="submit">Analisar perfil</button>
+        </form>
+      </section>
+
+      <section class="landing-section" id="como-funciona" aria-labelledby="como-titulo">
+        <p class="pill">Como funciona</p>
+        <h2 class="section-title" id="como-titulo">Do link ao plano de ação em menos de um minuto.</h2>
+        <ol class="how">
+          <li class="reveal spotlight" style="--d:0">
+            <h3>Envie seu perfil</h3>
+            <p>Cole o link e, para a análise completa, o PDF que o próprio LinkedIn gera.</p>
+          </li>
+          <li class="reveal spotlight" style="--d:1">
+            <h3>A IA pesquisa e avalia como RH</h3>
+            <p>O Gemini pesquisa o que o mercado pede para o seu cargo e faz a triagem como um especialista em recrutamento e seleção.</p>
+          </li>
+          <li class="reveal spotlight" style="--d:2">
+            <h3>Você recebe o que mudar</h3>
+            <p>Notas, gráficos, textos reescritos e uma lista de ações em ordem de prioridade.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="landing-section" id="recursos" aria-labelledby="recursos-titulo">
+        <p class="pill">O que você recebe</p>
+        <h2 class="section-title" id="recursos-titulo">Um relatório que diz exatamente onde agir.</h2>
+        <p class="section-sub">Os gráficos abaixo usam um perfil de exemplo.</p>
+        <div class="bento">
+          <article class="feature feature-gauge reveal spotlight" style="--d:0">
+            <div class="feature-visual" id="demo-gauge"></div>
+            <h3>Nota geral e por seção</h3>
+            <p>Saiba em segundos o quanto seu perfil convence e quais seções estão puxando a nota para baixo.</p>
+          </article>
+          <article class="feature feature-career reveal spotlight" style="--d:1">
+            <div class="feature-visual" id="demo-career"></div>
+            <h3>Seu tempo em cada empresa</h3>
+            <p>Veja sua trajetória como um recrutador vê: tempo de casa, progressão e como suas trocas são lidas.</p>
+          </article>
+          <article class="feature feature-skills reveal spotlight" style="--d:2">
+            <div class="feature-visual" id="demo-skills"></div>
+            <h3>Skills a desenvolver</h3>
+            <p>Compare o que seu perfil mostra hoje com o que o mercado espera para o cargo que você quer.</p>
+          </article>
+          <article class="feature feature-donut reveal spotlight" style="--d:3">
+            <div class="feature-visual" id="demo-donut"></div>
+            <h3>Onde está sua força</h3>
+            <p>Entenda quais áreas sustentam seu perfil e use isso no seu posicionamento.</p>
+          </article>
+          <article class="feature feature-text reveal spotlight" style="--d:4">
+            <div class="feature-visual demo-headline">
+              <p class="demo-old"><s>Analista de Marketing</s></p>
+              <p class="demo-new"><span class="marked">Analista de Marketing | Mídia paga e CRM | Aumentei em 40% os leads qualificados de um e-commerce</span></p>
+            </div>
+            <h3>Textos prontos para colar</h3>
+            <p>Três headlines novas, a seção Sobre reescrita, palavras-chave e ideias de posts.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="landing-section" id="duvidas" aria-labelledby="duvidas-titulo">
+        <p class="pill">Dúvidas</p>
+        <h2 class="section-title" id="duvidas-titulo">Perguntas frequentes</h2>
+        <div class="faq reveal">
+          <details>
+            <summary>Por que vocês pedem o PDF do perfil?</summary>
+            <p>O LinkedIn bloqueia a leitura automática da maioria dos perfis. O PDF é gerado pelo próprio LinkedIn, tem todas as seções e garante uma análise completa. Sem ele, a IA vê só a parte pública, quando o LinkedIn libera.</p>
+          </details>
+          <details>
+            <summary>Meus dados ficam salvos?</summary>
+            <p>Não. O conteúdo do perfil é enviado para a IA só para gerar a análise e não é guardado em banco de dados.</p>
+          </details>
+          <details>
+            <summary>A análise é feita por uma pessoa?</summary>
+            <p>Não. Quem analisa é o Gemini, o modelo de IA do Google, orientado a avaliar como um especialista sênior em recrutamento, seleção e RH. Antes de avaliar, ele pesquisa na internet o que o mercado pede hoje para o seu cargo. Revise as sugestões antes de publicar e troque os trechos entre colchetes pelos seus dados reais.</p>
+          </details>
+          <details>
+            <summary>Quanto custa?</summary>
+            <p>Nada. Para manter o serviço gratuito, cada pessoa pode fazer até 5 análises a cada 10 minutos.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="cta-band reveal spotlight" aria-labelledby="cta-titulo">
+        <h2 id="cta-titulo"><span class="shine">Recrutadores já estão olhando seu perfil. Veja o que eles veem.</span></h2>
+        <a class="primary" href="#form">Analisar meu perfil</a>
+      </section>
+    </div>
+
+    <section class="progress" id="progress" hidden aria-live="polite">
+      <h2>Analisando seu perfil</h2>
+      <ol class="steps">
+        <li data-step="0">Lendo o perfil</li>
+        <li data-step="1">Pesquisando o mercado na internet</li>
+        <li data-step="2">Avaliando seções, trajetória e skills</li>
+        <li data-step="3">Escrevendo sua história e suas sugestões</li>
+      </ol>
+      <p class="hint">Leva entre 40 e 90 segundos.</p>
+    </section>
+
+    <section class="report" id="report" hidden tabindex="-1" aria-labelledby="report-title"></section>
+  </main>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+  <footer class="footer">
+    <span class="wordmark"><span>revisa<span class="wordmark-dot">.</span>in</span></span>
+    <p>Os dados do perfil são usados só para gerar a análise e não ficam salvos.</p>
+    <p class="credit">Desenvolvido por <strong>Marcell Felipe de Paula Oliveira</strong></p>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+  <script src="/effects.js" type="module"></script>
+</body>
+</html>
