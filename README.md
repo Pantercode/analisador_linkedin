@@ -14,6 +14,8 @@ textos reescritos e um plano de ação, com base em uma pesquisa de mercado feit
 ![JavaScript](https://img.shields.io/badge/JavaScript-sem%20framework-F7DF1E?logo=javascript&logoColor=black)
 ![Render](https://img.shields.io/badge/Render-hospedagem%20gratuita-46E3B7?logo=render&logoColor=white)
 
+### [Acessar o app: analisador-linkedin.onrender.com](https://analisador-linkedin.onrender.com/)
+
 ![Página inicial do revisa.in](docs/img/landing.png)
 
 **Desenvolvido por Marcell Felipe de Paula Oliveira**
@@ -223,8 +225,8 @@ flowchart LR
    de saúde em `/api/health`.
 3. Quando o Render pedir, cole a `GOOGLE_API_KEY`. Ela fica guardada no Render e **nunca vai para o
    GitHub**.
-4. Pronto: o app fica disponível em um endereço como `https://analisador-linkedin.onrender.com`. Cada
-   `git push` publica a nova versão automaticamente.
+4. Pronto: o app fica disponível no endereço do serviço. Esta versão está em
+   <https://analisador-linkedin.onrender.com/>. Cada `git push` publica a nova versão automaticamente.
 
 | | Plano gratuito do Render |
 | --- | --- |
